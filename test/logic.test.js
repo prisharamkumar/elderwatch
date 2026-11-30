@@ -42,3 +42,10 @@ test("supports family-contact requests without pretending to place a call", () =
 test("provides a neutral fallback for unrelated requests", () => {
   assert.match(createReply("What is the weather?"), /talk a little more/i);
 });
+
+test("prioritises emotional safety when a message contains multiple intents", () => {
+  assert.match(createReply("I feel lonely and need a cab"), /call someone you trust/i);
+});
+test("does not mistake the word this for a greeting", () => {
+  assert.match(createReply("This is my reminder"), /talk a little more/i);
+});
