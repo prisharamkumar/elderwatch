@@ -93,7 +93,7 @@ export default function App() {
   }
 
   function respondTo(text) {
-    const answer = createReply(text);
+    const answer = createReply(text, language);
     setReply(answer);
     setTranscript(text);
     speak(answer);
