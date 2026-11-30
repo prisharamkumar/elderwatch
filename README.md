@@ -1,56 +1,64 @@
 # ElderWatch
 ### A caring voice, every day.
 
-ElderWatch is a voice-first companion concept designed around the everyday needs of older adults in India. It aims to make routine support, friendly conversation and family connection feel approachable without asking someone to learn a complicated app.
+ElderWatch is a voice-first companion prototype for older adults in India, designed to make everyday conversation, routine prompts and reaching trusted people feel simpler.
 
-## What this prototype demonstrates
+## What works in this prototype
 
-- A large, clear voice-first interaction using the browser Speech Recognition API where supported.
-- Spoken responses using browser speech synthesis, with visible text as a fallback.
-- Language selection for English, Tamil and Hindi.
-- A gentle emotional check-in with supportive, non-diagnostic responses.
-- Editable reminder completion and a simple daily progress indicator.
-- A family-care preview with a user-controlled sharing preference.
-- Everyday help prompts for groceries, rides and contacting family.
-- Responsive layout, keyboard focus states and reduced-motion support.
+- Tap-to-start browser speech recognition where supported; the user can stop listening.
+- Spoken responses through browser speech synthesis, with readable text and a typed-message fallback.
+- English, Tamil and Hindi interface and speech-recognition locale selection.
+- Emotional check-in with supportive, non-diagnostic language.
+- Rule-based handling for urgent-risk phrases, with precautionary guidance and an explicit statement that this demo cannot assess or escalate emergencies.
+- Reminder completion toggles and a progress indicator.
+- Demo family-contact preview and a local-only sharing preference.
+- Grocery, ride and family-contact prompts that clearly state no external action is performed.
+- Responsive layout, keyboard focus styling, screen-reader announcements and reduced-motion support.
+- Voice error handling for denied permissions, missing microphones, no speech, network/service errors and unsupported browsers.
 
 ## Run locally
 
 Requirements: Node.js 20 or later and npm.
 
-```bash
+\`\`\`bash
 npm install
 npm run dev
-```
+\`\`\`
 
 Open http://localhost:3000.
 
 ## Run with Docker
 
-```bash
+\`\`\`bash
 docker compose up --build
-```
+\`\`\`
 
-Then open http://localhost:3000. Docker builds a static production bundle and serves it with Nginx; the container runs read-only with dropped Linux capabilities and basic security headers. The application starts without API keys or a .env file.
+Then open http://localhost:3000. Docker builds the static production bundle and serves it with Nginx. The container uses a read-only root filesystem, drops Linux capabilities except the one needed to bind the HTTP port, and applies basic security headers. The app starts without API keys or a .env file.
 
 ## Automated checks
 
-```bash
+\`\`\`bash
 npm test
 npm run build
-```
+\`\`\`
 
-The Node built-in test suite covers the response-routing logic, multilingual keyword handling, safe medication wording and honest booking boundaries. GitHub Actions runs the tests and production build on pushes and pull requests.
+The Node test suite covers empty input, emotional distress, urgent-risk language, physical danger wording, medication boundaries, honest service-request boundaries, Tamil/Hindi phrases, family-contact requests and neutral fallback. GitHub Actions runs tests, a production build and a Docker image build on pushes and pull requests.
 
-## Important prototype boundaries
+## Voice and failure strategy
 
-This is a front-end prototype. It uses browser speech capabilities and local in-memory state. It does not connect to a real AI model, database, family messaging service, emergency service, pharmacy, transport provider or grocery service. Family names and reminder examples are demonstration content. The check-in does not diagnose distress, and no alert is sent to anyone. A help prompt does not place a booking or order.
+The prototype uses the browser Speech Recognition and Speech Synthesis APIs. Availability, supported languages, accent recognition and audio processing vary by browser, operating system and network. If recognition is unsupported, denied or unavailable, the user can type and read the response. If speech output is unavailable, the response remains visible. A production deployment should evaluate a dedicated multilingual speech provider, latency, consent, data residency, accent performance and per-minute pricing before selecting a vendor.
 
-A production version would require explicit informed consent, secure authentication and storage, verified contact workflows, reliable multilingual speech services, human escalation procedures, accessibility testing with older adults and clear failure states. ElderWatch is intended to support—not replace—family, caregivers or medical professionals.
+## Safety, privacy and prototype boundaries
 
-## Design direction
+This is a front-end prototype. It uses rule-based responses and in-memory UI state; it does not connect to a hosted AI model, database, authentication provider, family messaging service, emergency service, pharmacy, transport provider or grocery service. Names shown in the care-circle panel are demo placeholders. The sharing switch is a local interaction only. No family alert, phone call, order, booking or service request is sent. Browser speech services may process audio according to the browser/provider's own terms; the interface starts recognition only after the user taps the microphone.
 
-Warm ivory surfaces, muted botanical greens, gentle terracotta accents and high-contrast text create a familiar, calm interface. Large touch targets, plain language and a responsive layout are intended to reduce friction for older users.
+Keyword matching is not reliable emergency detection and cannot determine a person's safety. The emergency response is a precautionary phrase route, not monitoring, diagnosis or a guaranteed escalation system. If there is immediate danger in India, the prototype advises calling 112 or asking a nearby person for help. ElderWatch must not replace emergency services, family, caregivers or medical professionals.
+
+A production version would need informed and revocable consent, secure authentication and encrypted storage, audited access controls, robust multilingual speech services, tested human escalation, verified contact ownership, uptime monitoring, accessibility testing with older adults and clear incident-response procedures.
+
+## Product direction
+
+The intended product combines a voice orchestrator with specialist workflows for daily check-ins, emotional support, routine reminders, care coordination and family connection. These are proposed future modules, not five deployed autonomous agents in this prototype.
 
 ## License
 
