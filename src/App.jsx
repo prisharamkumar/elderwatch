@@ -85,11 +85,16 @@ export default function App() {
       setToast("Spoken replies aren't available here. You can still read the message.");
       return;
     }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = language === "தமிழ்" ? "ta-IN" : language === "हिन्दी" ? "hi-IN" : "en-IN";
-    utterance.rate = 0.88;
-    window.speechSynthesis.speak(utterance);
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = language === "தமிழ்" ? "ta-IN" : language === "हिन्दी" ? "hi-IN" : "en-IN";
+      utterance.rate = 0.88;
+      utterance.onerror = () => setToast("Spoken playback stopped or isn't available. You can still read the message.");
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      setToast("Spoken playback isn't available here. You can still read the message.");
+    }
   }
 
   function respondTo(text) {
@@ -200,7 +205,7 @@ export default function App() {
           <div className="breadcrumb">Your space <ChevronRight size={14} /> <span>Home</span></div>
           <div className="top-actions">
             <div className="language-select"><Languages size={16} /><select aria-label="Choose language" value={language} onChange={(event) => setLanguage(event.target.value)}><option>English</option><option>தமிழ்</option><option>हिन्दी</option></select></div>
-            <button className="icon-button notification-button" aria-label="Notifications" onClick={() => setToast("You're all caught up. Nothing urgent right now.")}><Bell size={19} /><i /></button>
+            <button className="icon-button notification-button" aria-label="Notifications" onClick={() => setToast("This is a demo notification panel. No real alerts are connected.")}><Bell size={19} /><i /></button>
           </div>
         </header>
 
