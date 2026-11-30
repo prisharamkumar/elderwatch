@@ -58,7 +58,7 @@ A production version would need informed and revocable consent, secure authentic
 
 ## Product direction
 
-The intended product combines a voice orchestrator with specialist workflows for daily check-ins, emotional support, routine reminders, care coordination and family connection. These are proposed future modules, not five deployed autonomous agents in this prototype.
+The prototype now separates deterministic specialist rule modules for emotional safety, health routines, care coordination, family connection and general voice conversation behind one voice-facing orchestrator. They are not autonomous LLM agents: they have no independent model calls, memory, tools or external actions. This modular boundary makes it possible to replace each rule module with a separately permissioned agent in a production system.
 
 ## License
 
