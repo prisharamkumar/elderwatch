@@ -22,3 +22,5 @@ jobs:
         run: npm test
       - name: Build production bundle
         run: npm run build
+      - name: Validate production Docker image
+        run: docker build --tag elderwatch:ci .
