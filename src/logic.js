@@ -5,7 +5,7 @@ const patterns = {
   water: /water|thirst|தண்ணீர்|தாகம்|पानी|प्यास/i,
   help: /help|cab|taxi|grocery|shop|ride|உதவி|கடை|மளிகை|मदद|टैक्सी|किराना/i,
   family: /family|son|daughter|call (my|the) (son|daughter|family|wife|husband)|அம்மா|அப்பா|மகன்|மகள்|குடும்பம்|बेटा|बेटी|परिवार|घर फोन/i,
-  greeting: /hello|\\bhi\\b|வணக்கம்|நமஸ்தே|नमस्ते/i
+  greeting: /hello|\bhi\b|வணக்கம்|நமஸ்தே|नमस्ते/i
 };
 
 const replies = {
