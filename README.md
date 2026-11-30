@@ -31,7 +31,16 @@ Open http://localhost:3000.
 docker compose up --build
 ```
 
-Then open http://localhost:3000. The application starts without API keys or a .env file.
+Then open http://localhost:3000. Docker builds a static production bundle and serves it with Nginx; the container runs read-only with dropped Linux capabilities and basic security headers. The application starts without API keys or a .env file.
+
+## Automated checks
+
+```bash
+npm test
+npm run build
+```
+
+The Node built-in test suite covers the response-routing logic, multilingual keyword handling, safe medication wording and honest booking boundaries. GitHub Actions runs the tests and production build on pushes and pull requests.
 
 ## Important prototype boundaries
 
