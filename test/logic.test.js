@@ -28,9 +28,13 @@ test("keeps medication guidance within safe boundaries", () => {
 test("does not claim a ride or grocery order was placed", () => {
   assert.match(createReply("Please book a cab"), /no cab, grocery order or service request has been sent/i);
 });
-test("supports Tamil and Hindi distress keywords", () => {
-  assert.match(createReply("எனக்கு தனிமையாக இருக்கிறது"), /call someone you trust/i);
-  assert.match(createReply("मुझे अकेलापन लग रहा है"), /call someone you trust/i);
+test("supports Tamil and Hindi distress keywords and replies in the selected language", () => {
+  assert.match(createReply("எனக்கு தனிமையாக இருக்கிறது", "தமிழ்"), /நம்பிக்கையான ஒருவரை அழைக்க/);
+  assert.match(createReply("मुझे अकेलापन लग रहा है", "हिन्दी"), /भरोसेमंद व्यक्ति/);
+});
+test("localises urgent-risk guidance in Tamil and Hindi", () => {
+  assert.match(createReply("நெஞ்சு வலி", "தமிழ்"), /112/);
+  assert.match(createReply("सीने में दर्द", "हिन्दी"), /112/);
 });
 test("supports family-contact requests without pretending to place a call", () => {
   assert.match(createReply("I want to call my family"), /cannot place a call/i);
