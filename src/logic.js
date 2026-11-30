@@ -44,16 +44,50 @@ const replies = {
   }
 };
 
+// Each specialist is a deterministic, testable rule module in this prototype.
+// A production implementation can replace these modules with authenticated tools
+// and model-backed agents without changing the voice-facing orchestration contract.
+function emotionalSafetyAgent(value, copy) {
+  if (patterns.urgent.test(value)) return copy.urgent;
+  if (patterns.distress.test(value)) return copy.distress;
+  return null;
+}
+
+function healthRoutineAgent(value, copy) {
+  if (patterns.medicine.test(value)) return copy.medicine;
+  if (patterns.water.test(value)) return copy.water;
+  return null;
+}
+
+function careCoordinationAgent(value, copy) {
+  return patterns.help.test(value) ? copy.help : null;
+}
+
+function familyConnectionAgent(value, copy) {
+  return patterns.family.test(value) ? copy.family : null;
+}
+
+function voiceConversationAgent(value, copy) {
+  if (patterns.greeting.test(value)) return copy.greeting;
+  return copy.fallback;
+}
+
 export function createReply(input, language = "English") {
   const value = String(input ?? "").trim();
-  const selected = replies[language] || replies.English;
-  if (!value) return selected.empty;
-  if (patterns.urgent.test(value)) return selected.urgent;
-  if (patterns.distress.test(value)) return selected.distress;
-  if (patterns.medicine.test(value)) return selected.medicine;
-  if (patterns.water.test(value)) return selected.water;
-  if (patterns.help.test(value)) return selected.help;
-  if (patterns.family.test(value)) return selected.family;
-  if (patterns.greeting.test(value)) return selected.greeting;
-  return selected.fallback;
+  const copy = replies[language] || replies.English;
+  if (!value) return copy.empty;
+
+  // Safety routing takes priority, followed by routine support and coordination.
+  const specialists = [
+    emotionalSafetyAgent,
+    healthRoutineAgent,
+    careCoordinationAgent,
+    familyConnectionAgent,
+    voiceConversationAgent
+  ];
+  for (const specialist of specialists) {
+    const response = specialist(value, copy);
+    if (response) return response;
+  }
+  return copy.fallback;
 }
