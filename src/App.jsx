@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createReply } from "./logic.js";
 import {
   Bell, CalendarDays, Check, ChevronRight, CircleHelp, Clock3, Heart,
   HeartHandshake, Home, Languages, Leaf, Menu, Mic, MicOff, Send,
@@ -92,19 +93,7 @@ export default function App() {
   }
 
   function respondTo(text) {
-    const value = text.toLowerCase();
-    let answer = "Thank you for telling me. Would you like to talk a little more, or shall I help with something for today?";
-    if (/lonely|alone|miss|sad|தனிமை|சோகம்|अकेला|उदास/.test(value)) {
-      answer = "I'm glad you told me. Feeling lonely can be heavy. Would it feel good to call someone you trust? We can stay here and talk too.";
-    } else if (/medicine|tablet|மருந்து|दवा/.test(value)) {
-      answer = "I can help you keep track of reminders. Please follow your doctor's or pharmacist's instructions. I won't change your medicine or dosage.";
-    } else if (/water|thirst|தண்ணீர்|पानी/.test(value)) {
-      answer = "A small glass of water sounds like a kind idea. Take your time.";
-    } else if (/help|cab|taxi|grocery|shop|உதவி|मदद/.test(value)) {
-      answer = "Of course. I can note what you need and help prepare a request for your family. No booking or order has been placed.";
-    } else if (/hello|hi|வணக்கம்|नमस्ते/.test(value)) {
-      answer = "Hello! I'm happy you're here. Would you like to tell me how you're feeling today?";
-    }
+    const answer = createReply(text);
     setReply(answer);
     setTranscript(text);
     speak(answer);
