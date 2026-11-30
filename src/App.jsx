@@ -200,7 +200,7 @@ export default function App() {
               <span className="hero-kicker"><span className="live-dot" />YOUR COMPANION IS HERE</span>
               <h2>A familiar voice.<br /><em>A little more company.</em></h2>
               <p>Talk about your day, ask a question, or simply have a chat. I'm right here with you.</p>
-              <button className={"talk-button " + (listening ? "talking" : "")} onClick={startListening}>
+              <button className={"talk-button " + (listening ? "talking" : "")} onClick={startListening} aria-pressed={listening} aria-label={listening ? "Stop voice input" : "Start voice input"}>
                 <span className="talk-icon">{listening ? <MicOff size={21} /> : <Mic size={21} />}</span>
                 <span>{listening ? "Listening… tap to stop" : t.talk}<small>{listening ? "I'm listening to you" : t.talkHint}</small></span>
                 <span className="talk-arrow"><ChevronRight size={20} /></span>
@@ -219,7 +219,7 @@ export default function App() {
             <div className="primary-column">
               <section className="checkin-card">
                 <div className="checkin-top"><div><span className="eyebrow">A MOMENT FOR YOU</span><h2>{t.checkin}</h2><p>{t.checkinHint}</p></div><span className="checkin-flower">✿</span></div>
-                <div className="feeling-options">{feelings.map((item) => <button key={item.value} className={"feeling-option " + (feeling === item.value ? "selected" : "")} onClick={() => chooseFeeling(item.value)}><span className={"feeling-icon " + item.tone}>{item.icon}</span><span>{item.label}</span>{feeling === item.value && <Check size={15} />}</button>)}</div>
+                <div className="feeling-options">{feelings.map((item) => <button key={item.value} className={"feeling-option " + (feeling === item.value ? "selected" : "")} onClick={() => chooseFeeling(item.value)} aria-pressed={feeling === item.value}><span className={"feeling-icon " + item.tone}>{item.icon}</span><span>{item.label}</span>{feeling === item.value && <Check size={15} />}</button>)}</div>
                 <div className="gentle-note"><Heart size={15} />{t.support}</div>
               </section>
 
@@ -260,7 +260,7 @@ export default function App() {
 
               <section className="response-card">
                 <div className="response-heading"><span className="response-avatar"><Heart size={15} fill="currentColor" /></span><span><strong>A note from ElderWatch</strong><small>Just for this moment</small></span><button className="icon-button" aria-label="Read response aloud" onClick={() => speak(reply)}><Volume2 size={17} /></button></div>
-                <p>{reply}</p>{transcript && <div className="heard-text"><span>You said</span> “{transcript}”</div>}
+                <p aria-live="polite" aria-atomic="true">{reply}</p>{transcript && <div className="heard-text"><span>You said</span> “{transcript}”</div>}
               </section>
             </div>
           </div>
