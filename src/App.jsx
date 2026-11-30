@@ -255,11 +255,11 @@ export default function App() {
               <section className="family-card" id="care">
                 <SectionTitle eyebrow="THE PEOPLE WHO CARE" title={t.family} />
                 <div className="family-people">
-                  <div className="family-person"><Avatar initials="RK" tone="coral" /><span><strong>Sample contact 1</strong><small>Demo contact · not connected</small></span><span className="online-status">Available</span></div>
-                  <div className="family-person"><Avatar initials="SK" tone="blue" /><span><strong>Sample contact 2</strong><small>Demo contact · not connected</small></span><span className="online-status">Available</span></div>
+                  <div className="family-person"><Avatar initials="RK" tone="coral" /><span><strong>Sample contact 1</strong><small>Demo contact · not connected</small></span><span className="online-status">Demo only</span></div>
+                  <div className="family-person"><Avatar initials="SK" tone="blue" /><span><strong>Sample contact 2</strong><small>Demo contact · not connected</small></span><span className="online-status">Demo only</span></div>
                 </div>
                 <button className="outline-action" onClick={() => setShowSharing(!showSharing)}>{showSharing ? "Hide sharing settings" : "Manage what I share"}<ChevronRight size={16} /></button>
-                {showSharing && <div className="sharing-settings"><div><strong>Preview sharing preference</strong><small>Local demo toggle only. Nothing is sent.</small></div><button className={"switch " + (shareCheckins ? "switch-on" : "")} role="switch" aria-checked={shareCheckins} onClick={() => setShareCheckins(!shareCheckins)}><span /></button></div>}
+                {showSharing && <div className="sharing-settings"><div><strong>Preview sharing preference</strong><small>Local demo toggle only. Nothing is sent.</small></div><button className={"switch " + (shareCheckins ? "switch-on" : "")} role="switch" aria-label="Preview sharing preference" aria-checked={shareCheckins} onClick={() => setShareCheckins(!shareCheckins)}><span /></button></div>}
                 <div className="privacy-card"><ShieldCheck size={17} /><span>No family account is connected. This prototype sends no updates.</span></div>
               </section>
 
