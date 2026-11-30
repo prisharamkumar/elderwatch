@@ -121,11 +121,26 @@ export default function App() {
       setTranscript(words);
       if (event.results[event.results.length - 1].isFinal) respondTo(words);
     };
+    recognition.onnomatch = () => {
+      setListening(false);
+      setToast("I couldn't make out those words. Please try again or type a message.");
+    };
     recognition.onerror = (event) => {
       setListening(false);
-      setToast(event.error === "not-allowed" ? "Microphone permission is off. You can type instead." : "I couldn't hear that clearly. Please try again.");
+      const messages = {
+        "not-allowed": "Microphone permission is off. You can type instead.",
+        "service-not-allowed": "Voice input is blocked by this browser. You can type instead.",
+        "audio-capture": "No microphone was found. Check your device or type instead.",
+        "network": "The browser voice service is unavailable. Check your connection or type instead.",
+        "no-speech": "I didn't hear speech. Try again when you're ready.",
+        "aborted": "Voice input was stopped."
+      };
+      setToast(messages[event.error] || "I couldn't hear that clearly. Please try again or type a message.");
     };
-    recognition.onend = () => setListening(false);
+    recognition.onend = () => {
+      setListening(false);
+      if (recognitionRef.current === recognition) recognitionRef.current = null;
+    };
     try { recognition.start(); }
     catch { setListening(false); setToast("The microphone could not start. Please try again."); }
   }
@@ -174,7 +189,7 @@ export default function App() {
         </nav>
         <div className="sidebar-note"><span className="note-icon"><Leaf size={18} /></span><p><strong>No rush. No pressure.</strong><br />This is your space. Take things at your own pace.</p></div>
         <div className="sidebar-bottom">
-          <div className="profile-row"><Avatar initials="AM" /><span><strong>Anandhi M.</strong><small>Your personal space</small></span><button className="icon-button" aria-label="Settings" onClick={() => setToast("Settings are part of this prototype preview.")}><Settings2 size={18} /></button></div>
+          <div className="profile-row"><Avatar initials="AM" /><span><strong>Anandhi M.</strong><small>Demo profile</small></span><button className="icon-button" aria-label="Settings" onClick={() => setToast("Settings are part of this prototype preview.")}><Settings2 size={18} /></button></div>
           <div className="privacy-line"><ShieldCheck size={14} />Your privacy matters</div>
         </div>
       </aside>
@@ -205,7 +220,7 @@ export default function App() {
                 <span>{listening ? "Listening… tap to stop" : t.talk}<small>{listening ? "I'm listening to you" : t.talkHint}</small></span>
                 <span className="talk-arrow"><ChevronRight size={20} /></span>
               </button>
-              <div className="voice-footnote"><ShieldCheck size={14} />Your microphone is used only when you tap to talk.</div>
+              <div className="voice-footnote"><ShieldCheck size={14} />The microphone starts only after you tap. Browser speech services may process audio.</div>
             </div>
             <div className="hero-art" aria-hidden="true">
               <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-sun" />
@@ -240,12 +255,12 @@ export default function App() {
               <section className="family-card" id="care">
                 <SectionTitle eyebrow="THE PEOPLE WHO CARE" title={t.family} />
                 <div className="family-people">
-                  <div className="family-person"><Avatar initials="RK" tone="coral" /><span><strong>Ravi Kumar</strong><small>Son · Chennai</small></span><span className="online-status">Available</span></div>
-                  <div className="family-person"><Avatar initials="SK" tone="blue" /><span><strong>Sunita Kumar</strong><small>Daughter · Bengaluru</small></span><span className="online-status">Available</span></div>
+                  <div className="family-person"><Avatar initials="RK" tone="coral" /><span><strong>Sample contact 1</strong><small>Demo contact · not connected</small></span><span className="online-status">Available</span></div>
+                  <div className="family-person"><Avatar initials="SK" tone="blue" /><span><strong>Sample contact 2</strong><small>Demo contact · not connected</small></span><span className="online-status">Available</span></div>
                 </div>
                 <button className="outline-action" onClick={() => setShowSharing(!showSharing)}>{showSharing ? "Hide sharing settings" : "Manage what I share"}<ChevronRight size={16} /></button>
-                {showSharing && <div className="sharing-settings"><div><strong>Share my check-in summary</strong><small>You decide what your family can see.</small></div><button className={"switch " + (shareCheckins ? "switch-on" : "")} role="switch" aria-checked={shareCheckins} onClick={() => setShareCheckins(!shareCheckins)}><span /></button></div>}
-                <div className="privacy-card"><ShieldCheck size={17} /><span>Your updates are shared only with the people you choose.</span></div>
+                {showSharing && <div className="sharing-settings"><div><strong>Preview sharing preference</strong><small>Local demo toggle only. Nothing is sent.</small></div><button className={"switch " + (shareCheckins ? "switch-on" : "")} role="switch" aria-checked={shareCheckins} onClick={() => setShareCheckins(!shareCheckins)}><span /></button></div>}
+                <div className="privacy-card"><ShieldCheck size={17} /><span>No family account is connected. This prototype sends no updates.</span></div>
               </section>
 
               <section className="help-card" id="help">
@@ -266,7 +281,7 @@ export default function App() {
           </div>
 
           <section className="message-bar"><span className="message-mark"><Sparkles size={18} /></span><form onSubmit={sendMessage}><input value={message} onChange={(event) => setMessage(event.target.value)} placeholder={t.placeholder} aria-label="Type a message to ElderWatch" /><button type="submit" aria-label="Send message" disabled={!message.trim()}><Send size={18} /></button></form><span className="message-hint">You can speak or type. Whatever feels easier.</span></section>
-          <footer className="footer"><span>elderwatch <i>•</i> Made with care</span><span><ShieldCheck size={13} />Private by choice, always</span></footer>
+          <footer className="footer"><span>elderwatch <i>•</i> Made with care</span><span><ShieldCheck size={13} />Prototype only · no data sent</span></footer>
         </div>
       </main>
       {menuOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}
