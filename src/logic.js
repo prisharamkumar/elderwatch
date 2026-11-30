@@ -11,7 +11,7 @@ const patterns = {
 const replies = {
   English: {
     empty: "I'm here whenever you'd like to talk.",
-    urgent: "I'm really glad you told me. I can't assess an emergency or contact help from this demo. If you may be in immediate danger, call India's emergency number 112 now, or ask someone nearby to stay with you and help make the call. If you can, move away from anything you could use to hurt yourself.",
+    urgent: "I'm really glad you told me. I cannot assess an emergency or contact help from this demo. If you may be in immediate danger, call India's emergency number 112 now, or ask someone nearby to stay with you and help make the call. If you can, move away from anything you could use to hurt yourself.",
     distress: "I'm glad you told me. Feeling this way can be heavy. Would it feel okay to call someone you trust? We can stay here and talk too. This demo cannot alert your family automatically.",
     medicine: "I can help you keep track of reminders. Please follow your doctor's or pharmacist's instructions. I won't recommend changing your medicine or dosage. If you're unsure, contact your pharmacist or doctor.",
     water: "A small glass of water may be a kind idea, if that is suitable for you. Take your time.",
